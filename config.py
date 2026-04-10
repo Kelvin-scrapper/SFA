@@ -4,12 +4,14 @@ Contains header mappings and file paths
 """
 
 from pathlib import Path
+from datetime import datetime
 
 # File paths
 BASE_DIR = Path(__file__).parent
 DOWNLOADS_DIR = BASE_DIR / "downloads"
-SOURCE_FILE_NEW_SAVINGS = DOWNLOADS_DIR / "new-savings-and-net-assets-2025.xlsx"
-SOURCE_FILE_EQUITY_FUNDS = DOWNLOADS_DIR / "equity-funds-2025.xlsx"
+_YEAR = datetime.now().year
+SOURCE_FILE_NEW_SAVINGS = DOWNLOADS_DIR / f"new-savings-and-net-assets-{_YEAR}.xlsx"
+SOURCE_FILE_EQUITY_FUNDS = DOWNLOADS_DIR / f"equity-funds-{_YEAR}.xlsx"
 TARGET_FILE_TEMPLATE = BASE_DIR / "SFA_DATA_20251110.xlsx"
 
 # Target headers (columns A to CG) - 85 columns
